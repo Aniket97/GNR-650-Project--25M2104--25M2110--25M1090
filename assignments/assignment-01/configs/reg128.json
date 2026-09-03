@@ -1,0 +1,29 @@
+{
+  "model": {
+    "image_size": 128,
+    "patch_size": 16,
+    "in_channels": 3,
+    "embed_dim": 192,
+    "depth": 6,
+    "num_heads": 6,
+    "mlp_ratio": 4.0,
+    "dropout": 0.2,
+    "emb_dropout": 0.2
+  },
+  "train": {
+    "batch_size": 64,
+    "epochs": 50,
+    "lr": 3e-4,
+    "weight_decay": 0.1,
+    "val_fraction": 0.1,
+    "warmup_epochs": 5,
+    "seed": 0,
+    "normalize": "imagenet",
+    "label_smoothing": 0.1,
+    "augment": true,
+    "hflip": true,
+    "random_erase": 0.25,
+    "num_workers": 8,
+    "early_stop_patience": 10
+  }
+}

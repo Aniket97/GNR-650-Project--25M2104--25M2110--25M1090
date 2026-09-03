@@ -1,0 +1,33 @@
+# --- Dataset (NOT submitted) ---
+# Download from the course Google Drive ("Assignments 1") and extract to
+# data/train/<class_name>/*.png .  train.py / test.py take the path as an argument.
+data/*
+!data/.gitkeep
+
+# --- Checkpoints ---
+# checkpoints/vit_reg96.npz (loaded by test.py) and every *_history.json ARE
+# committed. SLURM run logs and other runs' weights are not.
+checkpoints/*.out
+checkpoints/*.err
+checkpoints/run_*
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+*.egg-info/
+
+# --- Outputs / logs ---
+outputs/
+runs/
+*.log
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

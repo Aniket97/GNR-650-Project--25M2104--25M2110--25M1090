@@ -1,0 +1,24 @@
+{
+  "model": {
+    "image_size": 64,
+    "patch_size": 8,
+    "in_channels": 3,
+    "embed_dim": 192,
+    "depth": 6,
+    "num_heads": 6,
+    "mlp_ratio": 4.0,
+    "dropout": 0.1,
+    "emb_dropout": 0.1
+  },
+  "train": {
+    "batch_size": 64,
+    "epochs": 30,
+    "lr": 3e-4,
+    "weight_decay": 0.05,
+    "val_fraction": 0.1,
+    "warmup_epochs": 3,
+    "seed": 0,
+    "normalize": "imagenet",
+    "label_smoothing": 0.0
+  }
+}

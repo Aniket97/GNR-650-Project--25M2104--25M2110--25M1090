@@ -1,0 +1,12 @@
+# General-purpose numerical / IO libraries only -- no neural-network or
+# autodiff frameworks (per assignment constraints).
+numpy>=1.24
+pillow>=10.0
+matplotlib>=3.7
+tqdm>=4.66
+
+# CuPy (optional, GPU acceleration): installed separately by setup.bash,
+# not listed here, because the correct wheel name depends on the local
+# CUDA version (e.g. cupy-cuda12x vs cupy-cuda13x). The code auto-detects
+# whether a working CuPy is present and falls back to NumPy otherwise --
+# see src/vit/backend.py.
