@@ -1,16 +1,21 @@
 #!/usr/bin/env python
-"""Model analysis & insights for the submitted ViT (bonus B5).
+"""Analyze the trained ViT model and generate useful insights for bonus B5.
 
-On checkpoints/vit_reg96.npz (or --checkpoint):
-  1. mean attention distance vs depth (and per head)
-  2. attention entropy vs depth
-  3. [CLS] attention maps on a few validation images
-  4. positional-embedding cosine-similarity matrix
-  5. per-class validation accuracy + hardest classes / confusions   (--full-eval)
+The analysis uses the checkpoint at `checkpoints/vit_reg96.npz` by default, or a checkpoint provided using `--checkpoint`.
 
-Figures -> report/figures/analysis_*.png ; text summary -> report/analysis.md
-Uses only the same val split as training (stratified_split, seed from config).
+It includes:
+
+1. Mean attention distance across transformer layers and individual attention heads
+2. Attention entropy across different layers
+3. [CLS] token attention maps for a few validation images
+4. Cosine similarity between positional embeddings
+5. Per-class validation accuracy, along with the most difficult classes and common confusions when `--full-eval` is used
+
+All generated figures are saved in `report/figures/` with names starting with `analysis_`, and a short summary of the results is written to `report/analysis.md`.
+
+The analysis uses the same stratified validation split and random seed that were used during training.
 """
+
 import argparse
 import json
 import os
