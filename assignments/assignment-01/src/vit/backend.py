@@ -1,21 +1,21 @@
-"""Array backend selection: CuPy (GPU) when it is actually usable, NumPy
-(CPU) otherwise. This is a plain drop-in array library swap -- CuPy mirrors
-the NumPy ndarray API and provides no neural-network layers or automatic
-differentiation of its own, so it stays within the assignment's "NumPy and
-other general-purpose numerical libraries" allowance (the assignment brief
-explicitly permits CUDA "for numerical computation and performance
-optimization"). All layer math (src/vit/*.py) is written against `xp`
-below; every forward()/backward() is still hand-derived and hand-coded --
-only the array engine executing those formulas changes.
+"""Select the array backend used by the ViT implementation.
 
-Importing `cupy` can succeed even when the CUDA toolkit backing it isn't
-actually usable on this machine (driver/toolkit version mismatch, missing
-nvrtc, no GPU, etc.) -- failures then only show up once a kernel actually
-runs. So we don't just try/except the import; we run one tiny real
-operation on the GPU and only commit to the CuPy backend if that succeeds.
+The code uses CuPy when a working GPU/CUDA setup is available, and falls back to NumPy otherwise. 
+CuPy follows almost the same array API as NumPy, so the model code can use the same `xp` interface 
+for both CPU and GPU execution.
 
-Set VIT_DISABLE_CUPY=1 to force the NumPy backend regardless (useful for
-debugging or for machines without a GPU).
+CuPy is only being used as the numerical array backend. It does not provide any neural-network 
+layers or automatic differentiation here. All forward and backward computations in `src/vit/*.py` 
+are still derived and implemented manually. The only difference is whether those numerical operations are 
+executed by NumPy on the CPU or CuPy on the GPU.
+
+Simply importing CuPy is not enough to guarantee that it will actually work. For example, the import may 
+succeed even if there is a CUDA driver mismatch, missing CUDA components, or no usable GPU. Because of this, 
+the code performs a small GPU operation first and only selects CuPy if that test succeeds.
+
+Set `VIT_DISABLE_CUPY=1` to force the program to use NumPy even when CuPy is available. 
+This is useful for debugging or when running on a machine without a GPU.
+
 """
 import os
 import warnings
