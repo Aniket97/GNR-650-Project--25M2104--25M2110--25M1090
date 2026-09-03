@@ -1,16 +1,17 @@
-#!/usr/bin/env python
-"""Gather every checkpoints/*_history.json into result tables for the report.
+"""Collect the training history from all `checkpoints/*_history.json` files and create summary tables for the report.
 
-Writes:
-  report/results_all.csv        -- one row per run, every field
-  report/results_regstudy.md    -- baseline + reg64/96/128 (the CC1 study)
-  report/results_cc2.md         -- cc2_* capacity sweep + reg96 centre point
-  report/results_cc3.md         -- cc3_* data sweep + reg96 (100% / uniform)
+The script generates:
 
-Run metadata (params, MACs, FLOPs, n_train, fraction, sampling) is read
-from the history JSON when present (runs after the train.py metadata
-change) and otherwise recomputed from the matching configs/<name>.json.
+* `report/results_all.csv` — contains the results from every run
+* `report/results_regstudy.md` — compares the baseline with reg64, reg96, and reg128 for the CC1 regularization study
+* `report/results_cc2.md` — contains the CC2 model-capacity experiments along with reg96 as the reference point
+* `report/results_cc3.md` — contains the CC3 data-size experiments along with reg96 as the 100% uniform-data reference
+
+Information such as the number of parameters, MACs, FLOPs, number of training samples, dataset fraction, and sampling method is taken directly from the history JSON file when available.
+
+For older runs where this information is not stored in the history file, the script calculates it again using the corresponding `configs/<name>.json` configuration file.
 """
+
 import csv
 import glob
 import json

@@ -1,21 +1,29 @@
 #!/usr/bin/env python
-"""Model-only inference latency / throughput for the ViT.
+"""Benchmark the ViT model to measure its inference speed and throughput.
 
-Unlike test.py (whose timed loop is dominated by PNG decode off disk), this
-runs forward passes on random in-memory tensors at the model's input size,
-so the numbers reflect the network itself -- the right thing for the CC2
-scaling table. Reports, on the active array backend (CuPy GPU if usable,
-else NumPy CPU):
+Unlike `test.py`, where the timing is affected by loading and decoding PNG images from disk, this script runs the model on random tensors that are already stored in memory. This makes the results mainly reflect the actual model computation, which is more suitable for the CC2 scaling table.
 
-  * params, MACs/img, FLOPs/img               (analytic, src/vit/flops.py)
-  * latency  : mean / p50 / p90 forward time at batch size 1  (ms/img)
-  * throughput: images/s at batch size 64
+The benchmark reports:
 
-Usage:
-    python scripts/benchmark.py --config configs/reg96.json
-    python scripts/benchmark.py --checkpoint checkpoints/vit_reg96.npz
-    python scripts/benchmark.py --all-checkpoints --out report/benchmark.csv
+* Number of model parameters
+* MACs and FLOPs per image
+* Inference latency at batch size 1, including mean, p50, and p90 time in milliseconds per image
+* Throughput in images per second using a batch size of 64
+
+The script automatically uses CuPy on the GPU when available. Otherwise, it falls back to NumPy on the CPU.
+
+Usage examples:
+
+```
+python scripts/benchmark.py --config configs/reg96.json
+
+python scripts/benchmark.py --checkpoint checkpoints/vit_reg96.npz
+
+python scripts/benchmark.py --all-checkpoints --out report/benchmark.csv
+```
+
 """
+
 import argparse
 import glob
 import json
