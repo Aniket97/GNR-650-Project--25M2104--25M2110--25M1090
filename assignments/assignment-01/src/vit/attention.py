@@ -1,26 +1,34 @@
-"""Multi-head self-attention with a hand-derived backward pass.
+"""Multi-head self-attention implemented with a manually written backward pass.
 
-forward:
-    Q,K,V = xW_q, xW_k, xW_v                (per-head split)
-    scores = (Q K^T) / sqrt(head_dim)
-    A = softmax(scores)                     (+ optional dropout)
-    O = A V                                 (concat heads)
-    out = O W_o                             (+ optional dropout)
+In the forward pass, the input is first projected into query, key, and value matrices. These are split across the attention heads, and scaled dot-product attention is then computed.
 
-backward (reverse of the above, chain rule applied by hand):
-    dV = A^T dO_heads ; dA = dO_heads V^T
-    dscores = A ⊙ (dA - rowsum(dA ⊙ A))     (softmax Jacobian-vector product)
-    dQ = dscores K ; dK = dscores^T Q
+The main steps are:
 
-`fused_qkv=True` computes Q,K,V with a single Linear(D -> 3D) instead of three
-Linear(D -> D)s and drops the explicit `ascontiguousarray` copies around the
-head reshapes. It is mathematically identical to the unfused path (the fused
-weight is just [W_q | W_k | W_v]); it exists purely to cut the per-block CuPy
-kernel-launch count, which is what batch-1 inference latency is made of on this
-implementation (see report/bonus_plan.md, B1). `VisionTransformer.load_state_dict`
-transparently converts between split and fused checkpoints, so existing
-checkpoints load into either path unchanged.
+```
+Q, K, V = xW_q, xW_k, xW_v
+scores = (Q K^T) / sqrt(head_dim)
+A = softmax(scores)
+O = A V
+out = O W_o
+```
+
+Dropout can optionally be applied to the attention weights and to the final output.
+
+The backward pass is implemented manually using the chain rule. Gradients are propagated from the output back through the value
+multiplication, softmax, attention scores, and finally to Q, K, and V.
+
+When `fused_qkv=True`, Q, K, and V are computed using a single `Linear(D -> 3D)` layer instead of three separate `Linear(D -> D)` operations.
+
+This does not change the attention calculation mathematically. The fused weight matrix simply contains the Q, K, and V
+projection weights together. The main purpose is to reduce the number of CuPy kernel launches and improve batch-size-1 
+inference latency.
+
+The fused implementation also avoids some unnecessary contiguous-array copies during the head reshaping operations.
+
+`VisionTransformer.load_state_dict` handles conversion between fused and separate QKV weights automatically, 
+so checkpoints created using either version can be loaded without any changes.
 """
+
 from .backend import xp
 from .layers import Module, Linear, Dropout
 
