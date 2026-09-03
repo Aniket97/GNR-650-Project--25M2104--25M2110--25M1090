@@ -1,6 +1,9 @@
-"""Image tokenizer: splits an image into non-overlapping patches and
-linearly projects each flattened patch into the embedding space (the
-standard ViT tokenization, Dosovitskiy et al. 2021)."""
+"""
+Split the input image into non-overlapping patches and convert each patch into a feature embedding.
+Each patch is flattened first and then passed through a linear projection to create the patch tokens 
+used by the Vision Transformer.
+"""
+
 from .backend import xp
 from .layers import Module, Linear
 
