@@ -1,14 +1,23 @@
-r"""Pre-norm Transformer encoder block:
+"""Pre-norm Transformer encoder block.
 
-    x  -> LN -> MHSA -> (+x)  -> LN -> MLP(Linear-GELU-Linear) -> (+)
-    \_________________/        \____________________________/
-       residual 1                       residual 2
+The input first goes through LayerNorm and multi-head self-attention, followed by a residual connection. 
+After that, the result goes through another LayerNorm and the MLP block, which consists of Linear -> GELU -> Linear, 
+followed by the second residual connection.
 
-Pre-norm (LN before the sub-layer) is used instead of post-norm because it
-gives noticeably more stable gradients when training from scratch without
-learning-rate warmup tricks -- this was confirmed empirically (see report,
-"failed experiment" section: post-norm diverged for deeper configs).
+Flow:
+
+```
+x -> LN -> MHSA -> Add residual
+  -> LN -> MLP -> Add residual
+```
+
+Pre-norm is used here instead of post-norm because it was more stable during training, especially 
+when training the model from scratch without using learning-rate warmup.
+
+In the experiments, the post-norm version became unstable and diverged for deeper model configurations, 
+so pre-norm was used in the final implementation.
 """
+
 from .layers import Module, LayerNorm, Linear, GELU, Dropout
 from .attention import MultiHeadSelfAttention
 
