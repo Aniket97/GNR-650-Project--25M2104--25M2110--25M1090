@@ -1,12 +1,14 @@
-"""
-Base building blocks for the from-scratch Vision Transformer.
+"""Basic building blocks used to implement the Vision Transformer from scratch.
 
-No autograd framework is used anywhere in this project. Every layer below
-implements its own analytic forward() and backward() method; backward()
-computes the gradient of the loss w.r.t. the layer's input given the
-gradient w.r.t. its output (standard reverse-mode chain rule, hand-derived
-and hand-coded -- not automatic differentiation).
+This project does not use any automatic differentiation or autograd framework. 
+Each layer implements its own `forward()` and `backward()` functions manually.
+
+The `forward()` function performs the normal layer computation, while the `backward()` 
+function takes the gradient coming from the next layer and calculates the gradient with respect to the current layer's input.
+
+All gradient calculations are derived manually using the chain rule and implemented directly in code.
 """
+
 import numpy as np
 
 from .backend import xp, to_device
@@ -187,8 +189,7 @@ class Dropout(Module):
         if not self.training or self.p <= 0.0:
             self._mask = None
             return x
-        # Drawn directly on the active backend (not NumPy) so training with
-        # CuPy doesn't pay a host<->device transfer on every dropout call.
+
         self._mask = (xp.random.rand(*x.shape) > self.p).astype(x.dtype) / (1.0 - self.p)
         return x * self._mask
 
