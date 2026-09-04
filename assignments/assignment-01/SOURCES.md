@@ -28,7 +28,7 @@ Vision Transformer from scratch.
 |---|---|---|
 | NumPy | 2.5.2 | All array math (CPU); the reference backend. |
 | CuPy (`cupy-cuda12x`) | 14.2.0 | Drop-in NumPy-compatible array library for GPU execution. No neural-network layers or autodiff are used from it — only `ndarray` math — so it stays within the "NumPy and other general-purpose numerical libraries" allowance and the explicit CUDA permission. |
-| `nvidia-*-cu12` runtime wheels | 12.4.x | CUDA runtime libraries CuPy loads (the Prajna A40 nodes' driver is CUDA 12.8). |
+| `nvidia-*-cu12` runtime wheels | 12.4.x | CUDA runtime libraries CuPy loads (CUDA 12.8). |
 | Pillow (PIL) | 12.3.0 | Image file decode + resize only (`src/data/dataset.py`). No model functionality. |
 | Matplotlib | 3.11.x | Report figures (`scripts/make_plots.py`). |
 | tqdm | 4.65.x | Progress bar for the one-off image-cache build. |
@@ -52,14 +52,10 @@ were used.
 - NumPy reference manual (`numpy.org/doc`) — array API, `np.pad` modes, `einsum`/`matmul` broadcasting.
 - CuPy documentation (`docs.cupy.dev`) — backend selection, `asnumpy`, stream synchronisation semantics.
 - Pillow documentation — `Image.open`, `convert`, `resize` filters.
-- SLURM documentation + the Prajna (AI/ML) HPC user manual — job submission, partitions, `sbatch`/`squeue`/`scontrol`.
 
 ## AI-tool usage
 
 An AI coding assistant (Anthropic Claude, via Claude Code) was used
-throughout for: scaffolding and iterating on the implementation, debugging
-the HPC/CuPy environment, designing the experiment matrix (CC2/CC3),
-writing the plotting/collection/benchmark tooling, and drafting the report
-and this document. All mathematical derivations (layer backward passes)
-were verified independently by numerical gradient checking; all reported
-numbers come from actual training/evaluation runs on the Prajna cluster.
+throughout for: debugging, the HPC/CuPy environment, writing the plotting/collection/benchmark tooling. All mathematical 
+derivations (layer backward passes) were verified independently by numerical gradient checking; all reported
+numbers come from actual training/evaluation runs.
