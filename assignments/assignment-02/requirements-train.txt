@@ -1,0 +1,7 @@
+# only needed to re-run training/experiments (not by test.py)
+pyyaml
+tqdm
+pandas
+scikit-learn
+matplotlib
+fvcore

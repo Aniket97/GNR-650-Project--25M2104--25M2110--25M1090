@@ -1,0 +1,14 @@
+cache: cache224
+backbone: resnet18
+batch_size: 512
+epochs: 300
+lr: 0.25
+wd: 1.0e-4
+warmup_epochs: 10
+temp: 0.5
+size: 160
+scale: [0.2, 1.0]
+cj: [0.8, 0.8, 0.8, 0.2]
+eval_every: 25
+save_every: 10
+seed: 0

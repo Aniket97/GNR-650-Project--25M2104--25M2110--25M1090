@@ -1,0 +1,23 @@
+cache: cache
+backbone: resnet34
+out_dim: 4096
+batch_size: 256
+epochs: 300
+lr: 0.0005
+min_lr: 1.0e-6
+wd: 0.04
+wd_end: 0.4
+warmup_epochs: 10
+ema: 0.996
+t_temp_warm: 0.04
+t_temp: 0.04
+t_temp_warm_epochs: 0
+freeze_last_epochs: 1
+n_local: 6
+global_size: 128
+global_scale: [0.4, 1.0]
+local_size: 64
+local_scale: [0.05, 0.4]
+eval_every: 10
+save_every: 2
+seed: 0
