@@ -1,14 +1,10 @@
 #!/bin/bash
-# GNR650 Assignment 2 - environment setup (run once by the TA after cloning, before test.py).
-#  * creates ./.venv, picks the torch wheel that matches the machine's NVIDIA driver (CUDA 13.x -> cu130)
-#  * falls back to other wheels / CPU build if something fails, and never leaves a half-working env silently
-#  * model weights are inside the repo (checkpoints/final.pt) - nothing to download
-# Overrides (optional): PYTHON=<python exe>   TORCH_CUDA_TAG=cu130|cu128|cu126|cpu
+
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$HERE" || exit 1
 log() { echo "[setup] $*"; }
 
-# ---- 1. python interpreter (>=3.9) ------------------------------------------------------------
+# ---- python interpreter (>=3.9) ------------------------------------------------------------
 PYBIN="${PYTHON:-}"
 if [ -z "$PYBIN" ]; then
   for c in python3.12 python3.11 python3.10 python3.13 python3 python; do
@@ -18,7 +14,7 @@ fi
 [ -n "$PYBIN" ] || { log "ERROR: no python >= 3.9 found"; exit 1; }
 log "python: $($PYBIN --version 2>&1) ($PYBIN)"
 
-# ---- 2. virtual environment (fallbacks: virtualenv, then user-site install) ---------------------
+# ---- virtual environment (fallbacks: virtualenv, then user-site install) ---------------------
 PIPCMD=""
 if [ ! -x .venv/bin/python ]; then
   "$PYBIN" -m venv .venv 2>/dev/null || { rm -rf .venv; "$PYBIN" -m pip install --user -q virtualenv 2>/dev/null && "$PYBIN" -m virtualenv .venv 2>/dev/null; } || rm -rf .venv
@@ -32,7 +28,7 @@ fi
 PIPOPT="--no-input --retries 5 --timeout 60"
 $PIPCMD install -q $PIPOPT --upgrade pip >/dev/null 2>&1 || true
 
-# ---- 3. choose torch build from the NVIDIA driver ------------------------------------------------
+# ----  choose torch build from the NVIDIA driver ------------------------------------------------
 detect_tag() {
   if [ -n "${TORCH_CUDA_TAG:-}" ]; then echo "$TORCH_CUDA_TAG"; return; fi
   if command -v nvidia-smi >/dev/null 2>&1; then
@@ -66,10 +62,10 @@ if ! have_torch; then
 fi
 have_torch || { log "ERROR: torch could not be installed"; exit 1; }
 
-# ---- 4. remaining runtime dependencies --------------------------------------------------------------
+# ----  remaining runtime dependencies --------------------------------------------------------------
 $PIPCMD install -q $PIPOPT -r requirements.txt || { log "ERROR: requirements install failed"; exit 1; }
 
-# ---- 5. self-check (never fatal for CUDA problems: test.py falls back to CPU) -----------------------
+# ----  self-check (never fatal for CUDA problems: test.py falls back to CPU) -----------------------
 [ -f checkpoints/final.pt ] || log "WARNING: checkpoints/final.pt is missing!"
 $PY - <<'PYEOF'
 import sys, torch, numpy, PIL

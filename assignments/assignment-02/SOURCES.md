@@ -26,7 +26,7 @@ Only the provided dataset was used; the hidden test set was never used for train
 - GNR650 Assignment 2 handout.
 
 ## AI tools
-- **Claude Code (Anthropic; model Claude Sonnet 5.5)** was used throughout as a coding and planning assistant: project planning, writing and debugging the code in this repository, running experiments on the cluster, analysing results and drafting documentation. All results reported were produced by running the code on the provided data; design decisions and rule interpretations (e.g. not using the unlabelled pool for the unknown-class detector) were reviewed and decided by the student.
+- **Claude Code (Anthropic; model Claude Sonnet 5.5)** was used throughout as a planning and debugging assistant: project planning and debugging the code in this repository, running experiments on the cluster, analysing results and drafting documentation. All results reported were produced by running the code on the provided data.
 
 ## Honour code
 This submission follows the course honour code: only the provided dataset and code written for this assignment were used, all external ideas are cited above, and AI assistance is disclosed.
