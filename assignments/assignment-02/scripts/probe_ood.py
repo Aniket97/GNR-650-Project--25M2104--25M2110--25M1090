@@ -1,5 +1,3 @@
-"""Experiments on frozen SSL features: noisy-label probe CV, extra-noise robustness, unknown-class simulation,
-and (--final) building checkpoints/final.pt. Run via sbatch (needs GPU for feature extraction)."""
 import argparse, os, sys, json, itertools
 import numpy as np, torch, torch.nn.functional as F
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -130,7 +128,7 @@ def combined(S, z, comps):
 
 
 def ood_sim(method, n_groups=5, k=5, seed=0):
-    """Hold out groups of C/n_groups classes as 'unknown'; returns per group (known OOF score, correct, unknown score)."""
+    """hold out groups of C/n_groups classes as 'unknown'; returns per group (known OOF score, correct, unknown score)."""
     comps = method.split("+")
     gperm = torch.randperm(C, generator=torch.Generator().manual_seed(seed))
     out = []

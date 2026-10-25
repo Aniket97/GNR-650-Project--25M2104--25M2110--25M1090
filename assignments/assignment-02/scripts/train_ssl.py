@@ -1,4 +1,3 @@
-"""Self-supervised DINO training on the unlabelled cache. Resumable. Run through sbatch."""
 import argparse, os, sys, time, json, copy
 import numpy as np, torch, yaml
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

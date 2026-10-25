@@ -1,4 +1,3 @@
-"""Build uint8 caches of the unlabelled and labelled sets (run through sbatch, not on the login node)."""
 import argparse, os, sys, glob, json
 from multiprocessing import Pool
 import numpy as np

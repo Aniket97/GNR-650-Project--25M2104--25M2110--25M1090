@@ -1,4 +1,3 @@
-"""SimCLR training on the unlabelled cache (resumable). Same monitoring as train_ssl.py."""
 import argparse, os, sys, time, json, math
 import numpy as np, torch, yaml
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

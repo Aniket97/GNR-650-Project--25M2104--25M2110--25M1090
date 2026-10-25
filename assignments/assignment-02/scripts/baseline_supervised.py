@@ -1,5 +1,3 @@
-"""Baseline for Core Component 2: same ResNet backbone + linear head trained END-TO-END from scratch on the
-noisy labelled set, same 5-fold protocol / same GPU augmentation family. Uses MSP for the unknown class."""
 import argparse, os, sys, json
 import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

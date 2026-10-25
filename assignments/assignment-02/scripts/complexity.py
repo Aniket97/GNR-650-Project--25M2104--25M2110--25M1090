@@ -1,4 +1,3 @@
-"""Parameter / MAC / FLOP count of a submission bundle (inference model). usage: complexity.py <bundle.pt>"""
 import sys, os, json, torch
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from fvcore.nn import FlopCountAnalysis
