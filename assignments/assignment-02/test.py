@@ -1,8 +1,3 @@
-"""Usage: python test.py --test-csv <abs path to csv with id,file_path> --output-path <abs dir>
-Writes <output-path>/predictions.csv with columns id,file_path,label (label==K=50 -> Unknown).
-
-Robustness: re-execs into ./.venv (made by setup.bash); GPU is self-tested and the CPU is used if CUDA is
-unusable; if worker processes fail it retries single-process; as a very last resort it still writes a CSV."""
 import argparse, os, sys, time, traceback
 
 REPO = os.path.dirname(os.path.abspath(__file__))
