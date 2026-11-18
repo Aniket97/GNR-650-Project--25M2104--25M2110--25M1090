@@ -1,0 +1,3 @@
+# runtime (test.py) dependencies; torch is installed separately by setup.bash
+numpy
+pillow

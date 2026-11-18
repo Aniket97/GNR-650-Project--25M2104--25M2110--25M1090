@@ -1,0 +1,15 @@
+# Data pipeline, training and evaluation (test.py itself only needs requirements.txt).
+requests
+pillow
+numpy
+scipy
+# GPU stages: clip_filter, caption, caption_check
+torch
+open_clip_torch
+transformers>=4.50
+accelerate
+jinja2>=3.1.6   # chat templates (an older system copy breaks transformers)
+# training metrics and report figures (scripts/evaluate.py, sweep.py, *_figures.py)
+torchmetrics
+torch-fidelity
+matplotlib
